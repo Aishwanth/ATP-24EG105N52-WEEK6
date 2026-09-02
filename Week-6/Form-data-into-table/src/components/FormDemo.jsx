@@ -18,7 +18,7 @@ function FormDemo(){
             <label htmlFor="username">Username</label>
                 <input type="text" {...register("username",{
                     required:"Username required",
-                    validate:(v)=>v.trim().length===0|| "White space isn't valid"
+                    validate:(v)=>v.trim().length!==0|| "White space isn't valid"
                    //minLength:4
                 })}
                 id="username"
@@ -27,7 +27,7 @@ function FormDemo(){
                 {/* USERNAME VALIDATION ERROR MESSAGE */}
                 {errors.username?.type==="required" && <p className='text-red-700'>{errors.username.message}</p>}
 
-                {errors.username?.type==="required" && <p className='text-red-700'>{errors}</p>}
+                {errors.username?.type === "validate" && <p className='text-red-700'>{errors.username.message}</p>}
         </div>
     </form>
 </div>

@@ -41,7 +41,7 @@ function APIDemo(){
                 return <p className="text-6xl text-center">Loading.....</p>
     }
     if(error){
-        return <p className="text-4xl text-center">{err.message}</p>
+        return <p className="text-4xl text-center">{error.message}</p>
     }
 
 return(

@@ -2,7 +2,8 @@ import {useForm} from "react-hook-form"
 import {useState} from 'react'
 import {useNavigate} from "react-router"
 import { useContext } from "react"
-import { counterContextObj } from "./context/ContextProvider";
+import { CounterContext } from "./context/CounterContext";
+import { API_URL } from "../api";
 
 
 function CreateEmp() {
@@ -10,7 +11,7 @@ function CreateEmp() {
      const [loading, setLoading] = useState(false);
      const [error, setError] = useState("");
      const navigate = useNavigate();
-     const { changeCounter } = useContext(counterContextObj);
+     const { changeCounter } = useContext(CounterContext);
 
      const {register,
         handleSubmit,
@@ -22,7 +23,7 @@ const onFormSubmit=async (newEmpObj)=>{
     try{
         setLoading(true);
         // MAKE HTTP POST REQUEST
-        let res= await fetch ("https://emp-backend-yfoo.onrender.com/emp-api/employees",{
+        const res = await fetch(`${API_URL}/emp-api/employees`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newEmpObj),
@@ -34,7 +35,7 @@ const onFormSubmit=async (newEmpObj)=>{
       } else {
         let errorRes = await res.json();
         console.log("error response is ", errorRes);
-        throw new Error(errorRes.reason);
+        throw new Error(errorRes.error || errorRes.message || "Unable to create employee");
       }
     } catch (err) {
       console.log("err in catch", err);

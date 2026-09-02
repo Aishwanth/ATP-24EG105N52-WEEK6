@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import {useForm} from 'react-hook-form'
 import { useLocation ,useNavigate} from 'react-router';
 import axios from 'axios'
+import { API_URL } from "../api";
 
 
 function EditEmployee() {
@@ -23,11 +24,11 @@ useEffect(()=>{
   setValue("designation",state.designation);
   setValue("companyName",state.companyName);
   }
-},[state])
+},[state, setValue])
 
 const saveModifiedEmp=async (modifiedEmp)=>{
   // MAKE HTTP REQ
-  const res=await axios.put(`https://emp-backend-yfoo.onrender.com/emp-api/employees/${state._id}`,modifiedEmp)
+  const res=await axios.put(`${API_URL}/emp-api/employees/${state._id}`,modifiedEmp)
   if (res.status===200){
     navigate("/list");
   }

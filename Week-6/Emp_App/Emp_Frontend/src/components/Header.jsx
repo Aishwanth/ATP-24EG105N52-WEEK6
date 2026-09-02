@@ -1,10 +1,10 @@
 import { NavLink } from "react-router";
 import { useContext } from "react";
-import { counterContextObj } from "./context/ContextProvider";
+import { CounterContext } from "./context/CounterContext";
 
 function Header() {
 
-  const { counter } = useContext(counterContextObj);
+  const { counter } = useContext(CounterContext);
 
   return (
     <nav className="flex justify-end items-center bg-amber-400 p-3 text-white gap-6 text-lg sm:text-xl">

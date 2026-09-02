@@ -1,7 +1,5 @@
-import { createContext, useState } from 'react'
-
-// CREATE CONTEXT OBJECT
-export const counterContextObj = createContext();
+import { useState } from 'react'
+import { CounterContext } from './CounterContext'
 
 function ContextProvider({ children }) {
 
@@ -13,14 +11,14 @@ function ContextProvider({ children }) {
       setCounter(prev => prev + 1);
    }
    return (
-      <counterContextObj.Provider
+      <CounterContext.Provider
          value={{
             counter,
             changeCounter,
          }}
       >
          {children}
-      </counterContextObj.Provider>
+      </CounterContext.Provider>
    )
 }
 

@@ -24,7 +24,7 @@ function UserForm(){
       return;
     }
         console.log(obj);
-        setUsers([...users, obj]);
+        setUsers((currentUsers) => [...currentUsers, obj]);
     }
     return(
         <div className="min-h-screen bg-gray-100 p-4">

@@ -2,6 +2,7 @@ import exp from "express"
 import {config} from 'dotenv';
 import { connect } from "mongoose"
 import {empApp} from "./API/empAPI.js"
+import { setDatabaseConnected } from "./databaseState.js";
 
 import cors from 'cors';
 
@@ -12,7 +13,7 @@ const app=exp();
 //add cors middleware
 app.use(
   cors({
-    origin:['http://localhost:5173'],
+    origin: ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5175", "http://127.0.0.1:5175"],
   })
 );
 
@@ -22,15 +23,22 @@ app.use(exp.json())
 //emp spi middleware
 app.use("/emp-api",empApp)
 
-//DB connection
+const port=process.env.PORT || 5000;
+app.listen(port,()=>console.log(`server running on ${port}`));
+
+// DB connection. The API remains available with temporary in-memory data
+// when DB_URL has not been configured.
 const connectDB=async()=> {
+   if (!process.env.DB_URL) {
+        console.warn("DB_URL is not configured; using temporary in-memory employee data.");
+        return;
+   }
    try{
         await connect(process.env.DB_URL);
+        setDatabaseConnected(true);
         console.log("DB connection success")
-        const port=process.env.PORT || 5000;
-app.listen(port,()=>console.log(`server running on ${port}`))
     }catch(err){
-        console.log("error in DB connection:",err.message);
+        console.log("error in DB connection; using temporary in-memory employee data:",err.message);
     }
 } ;
 connectDB();

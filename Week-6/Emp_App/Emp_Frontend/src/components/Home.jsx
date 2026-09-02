@@ -1,9 +1,9 @@
 import { useContext } from "react";
-import { counterContextObj } from "./context/ContextProvider";
+import { CounterContext } from "./context/CounterContext";
 
 function Home() {
 
-  const { changeCounter } = useContext(counterContextObj);
+  const { changeCounter } = useContext(CounterContext);
 
   return (
     <div className='text-cyan-800 text-center mt-20 px-4'>

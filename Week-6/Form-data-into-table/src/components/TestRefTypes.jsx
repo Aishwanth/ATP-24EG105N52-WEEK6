@@ -1,5 +1,6 @@
 import {useState} from "react";
 
+function TestRefTypes() {
 const [user,setUser]=useState({username:"khushi",age:20,city:"hyd"});
 const [marks,setMarks]=useState([10,20,30]);
 
@@ -12,8 +13,14 @@ const updateUser =() =>{
 const updateMarks =() =>{
     setMarks([40,...marks]);
 };
-<div>
+return <div>
 <p className="text-3xl">Username:{user.username}</p>
 <p className="text-3xl">Age:{user.age}</p>
 <p className="text-3xl">City:{user.city}</p>
-</div>
+<p>Marks: {marks.join(", ")}</p>
+<button type="button" onClick={updateUser}>Update user</button>
+<button type="button" onClick={updateMarks} className="ml-3">Update marks</button>
+</div>;
+}
+
+export default TestRefTypes;

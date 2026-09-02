@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
 import {useNavigate} from "react-router";
 import axios from 'axios'
+import { API_URL } from "../api";
 
 function ListOfEmps() {
   const [emps,setEmps]=useState([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
   const navigate=useNavigate();
 
   const goToEmp=(empObj) =>{
@@ -17,10 +20,10 @@ function ListOfEmps() {
   }
 
   const delEmpById= async (id)=>{
-    let res = await axios.delete(`https://emp-backend-yfoo.onrender.com/emp-api/employees/${id}`);
+    const res = await axios.delete(`${API_URL}/emp-api/employees/${id}`);
       if (res.status === 200) {
       
-         let updatedRes = await axios.get("https://emp-backend-yfoo.onrender.com/emp-api/employees");
+         const updatedRes = await axios.get(`${API_URL}/emp-api/employees`);
         setEmps(updatedRes.data.payload);
       }
     }
@@ -30,15 +33,22 @@ function ListOfEmps() {
 
   useEffect(() => {
     async function getEmps() {
-      let res = await axios.get("https://emp-backend-yfoo.onrender.com/emp-api/employees");
+      try {
+        const res = await axios.get(`${API_URL}/emp-api/employees`);
       if (res.status === 200) {
-        let resObj = res.data
         setEmps(res.data.payload);
+      }
+      } catch (err) {
+        setError(err.response?.data?.error || err.message || "Unable to load employees");
+      } finally {
+        setLoading(false);
       }
     }
 
     getEmps();
   }, []);
+  if (loading) return <p className="text-center text-2xl">Loading employees...</p>;
+  if (error) return <p className="text-red-600 text-center text-xl">{error}</p>;
   return (
     <div className="max-w-6xl mx-auto px-4" >
       <h1 className="  text-cyan-800 text-2xl sm:text-3xl md:text-5xl text-center mb-4 font-bold">List of Employees</h1>
